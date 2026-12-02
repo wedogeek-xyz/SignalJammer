@@ -31,7 +31,9 @@ Spécifique à ce mod :
 | `scripts/Game/JAM/JAM_DebugDisplay.c` | Fenêtre DbgUI : intensité par type à la position du joueur |
 | `scripts/Game/JAM/Radio/JAM_RadioJammingServer.c` | Serveur : portée d'émission des radios d'inventaire × (1 − intensité), portée d'origine mémorisée et rendue |
 | `scripts/Game/JAM/Radio/JAM_RadioRegistry.c` | `modded SCR_RadioComponent` : registre des radios d'inventaire (portatives, sacs radio) |
-| `scripts/Game/JAM/Radio/JAM_RadioJammingClient.c` | Joueur : parasites à la réception (modded `SCR_VoNComponent.OnReceive`), coupure des récepteurs ≥ 90 % |
+| `scripts/Game/JAM/Radio/JAM_RadioJammingClient.c` | Joueur : parasites à l'émission (modded `SCR_VONController.ActivateVON` + tick) et à la réception (modded `SCR_VoNComponent.OnReceive`), coupure des récepteurs ≥ 90 % |
+| `Sounds/JAM/JAM_Radio.acp` + `Samples/JAM_Static_0X.wav` | Projet son des parasites : `SOUND_JAM_STATIC_LOW / MEDIUM / HIGH`, sortie UI (2D). Écrit à la main, `.wav` générés par `_dev/tools/genstatic.js` |
+| `_dev/tools/thumbs.ps1`, `_dev/tools/genstatic.js` | Générateurs des vignettes GM et des grésillements |
 | `prefabs/JAM/JAM_AttachedJammer.et` | (GUID `661CF81525ADC638`) Brouilleur invisible créé par l'attribut GM « Brouilleur attaché » (suit sa cible) |
 | `prefabs/JAM/JAM_JammerBox.et` | Boîte de brouillage (GUID `5382B491589ED636`, hérite de `RadioStation_ANGRC160_01.et`, destructible) |
 | `prefabs/JAM/JAM_JammerMast.et` | (GUID `D0BF85650B427268`) Mât de brouillage : hérite de la boîte, + antenne RC-292 enfant (visuel seul), rayons 500 / 2000 m |

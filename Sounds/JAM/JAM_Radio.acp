@@ -1,0 +1,173 @@
+AudioClass {
+ sounds {
+  SoundClass "1033" {
+   id 1033
+   name "SOUND_JAM_STATIC_LOW"
+   version 5
+   tl 0 0
+   ins {
+    ConnectionsClass "con:64" {
+     id 64
+     links {
+      ConnectionClass "7172:65" {
+       id 7172
+       port 65
+      }
+     }
+    }
+   }
+   outState 6155
+   outStatePort 26631
+  }
+  SoundClass "2057" {
+   id 2057
+   name "SOUND_JAM_STATIC_MEDIUM"
+   version 5
+   tl 0 128
+   ins {
+    ConnectionsClass "con:64" {
+     id 64
+     links {
+      ConnectionClass "8196:65" {
+       id 8196
+       port 65
+      }
+     }
+    }
+   }
+   outState 6155
+   outStatePort 26631
+  }
+  SoundClass "3081" {
+   id 3081
+   name "SOUND_JAM_STATIC_HIGH"
+   version 5
+   tl 0 256
+   ins {
+    ConnectionsClass "con:64" {
+     id 64
+     links {
+      ConnectionClass "9220:65" {
+       id 9220
+       port 65
+      }
+     }
+    }
+   }
+   outState 6155
+   outStatePort 26631
+  }
+ }
+ mixers {
+  MixerClass "6155" {
+   id 6155
+   name "OutputState"
+   version 4
+   tl 256 128
+   res "{AF08E302CF8BA2E6}Sounds/FinalMix_UI_Music.afm"
+   ins {
+    ConnectionsClass "con:26631" {
+     id 26631
+     links {
+      ConnectionClass "1033:65" {
+       id 1033
+       port 65
+      }
+      ConnectionClass "2057:65" {
+       id 2057
+       port 65
+      }
+      ConnectionClass "3081:65" {
+       id 3081
+       port 65
+      }
+     }
+    }
+   }
+   pi {
+    2 0
+   }
+   inputs {
+    "Music" "UI"
+   }
+  }
+ }
+ banks_local {
+  BankLocalClass "7172" {
+   id 7172
+   name "Static Low"
+   version 7
+   tl -256 0
+   Volume -18
+   "Pitch variance" 0.1
+   Samples {
+    AudioBankSampleClass "JAM_Static_01.wav" {
+     Filename "{3B17F80B998C1510}Sounds/JAM/Samples/JAM_Static_01.wav"
+     Probability 100
+     Index 0
+    }
+    AudioBankSampleClass "JAM_Static_02.wav" {
+     Filename "{A2094192846B2480}Sounds/JAM/Samples/JAM_Static_02.wav"
+     Probability 100
+     Index 1
+    }
+    AudioBankSampleClass "JAM_Static_03.wav" {
+     Filename "{D503291A70C9CBF0}Sounds/JAM/Samples/JAM_Static_03.wav"
+     Probability 100
+     Index 2
+    }
+   }
+  }
+  BankLocalClass "8196" {
+   id 8196
+   name "Static Medium"
+   version 7
+   tl -256 128
+   Volume -10
+   "Pitch variance" 0.1
+   Samples {
+    AudioBankSampleClass "JAM_Static_01.wav" {
+     Filename "{3B17F80B998C1510}Sounds/JAM/Samples/JAM_Static_01.wav"
+     Probability 100
+     Index 0
+    }
+    AudioBankSampleClass "JAM_Static_02.wav" {
+     Filename "{A2094192846B2480}Sounds/JAM/Samples/JAM_Static_02.wav"
+     Probability 100
+     Index 1
+    }
+    AudioBankSampleClass "JAM_Static_03.wav" {
+     Filename "{D503291A70C9CBF0}Sounds/JAM/Samples/JAM_Static_03.wav"
+     Probability 100
+     Index 2
+    }
+   }
+  }
+  BankLocalClass "9220" {
+   id 9220
+   name "Static High"
+   version 7
+   tl -256 256
+   Volume -3
+   "Pitch variance" 0.1
+   Samples {
+    AudioBankSampleClass "JAM_Static_01.wav" {
+     Filename "{3B17F80B998C1510}Sounds/JAM/Samples/JAM_Static_01.wav"
+     Probability 100
+     Index 0
+    }
+    AudioBankSampleClass "JAM_Static_02.wav" {
+     Filename "{A2094192846B2480}Sounds/JAM/Samples/JAM_Static_02.wav"
+     Probability 100
+     Index 1
+    }
+    AudioBankSampleClass "JAM_Static_03.wav" {
+     Filename "{D503291A70C9CBF0}Sounds/JAM/Samples/JAM_Static_03.wav"
+     Probability 100
+     Index 2
+    }
+   }
+  }
+ }
+ version 2
+}

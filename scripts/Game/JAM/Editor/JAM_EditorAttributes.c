@@ -146,6 +146,34 @@ class JAM_ActiveEditorAttribute : SCR_BaseEditorAttribute
 }
 
 //------------------------------------------------------------------------------------------------
+//! Case a cocher : fenetre de debug (intensite du brouillage, radios du joueur) chez tous les joueurs.
+//! Outil de test : DbgUI ne s'affiche en principe que dans le Workbench / la version diag du jeu.
+[BaseContainerProps(), SCR_BaseEditorAttributeCustomTitle()]
+class JAM_DebugEditorAttribute : SCR_BaseEditorAttribute
+{
+	//------------------------------------------------------------------------------------------------
+	override SCR_BaseEditorAttributeVar ReadVariable(Managed item, SCR_AttributesManagerEditorComponent manager)
+	{
+		JAM_JammerComponent jammer = JAM_EditorAttributeHelper.GetJammer(item);
+		if (!jammer)
+			return null;
+
+		return SCR_BaseEditorAttributeVar.CreateBool(jammer.IsDebugDisplayed());
+	}
+
+	//------------------------------------------------------------------------------------------------
+	override void WriteVariable(Managed item, SCR_BaseEditorAttributeVar var, SCR_AttributesManagerEditorComponent manager, int playerID)
+	{
+		if (!var)
+			return;
+
+		JAM_JammerComponent jammer = JAM_EditorAttributeHelper.GetJammer(item);
+		if (jammer)
+			jammer.SetDebugDisplayed(var.GetBool());
+	}
+}
+
+//------------------------------------------------------------------------------------------------
 //! Curseur : rayon de brouillage complet OU rayon total (choisi dans la config).
 [BaseContainerProps(), SCR_BaseEditorAttributeCustomTitle()]
 class JAM_RadiusEditorAttribute : SCR_BaseValueListEditorAttribute

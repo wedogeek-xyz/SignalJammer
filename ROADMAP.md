@@ -5,7 +5,7 @@ Conception : `../SignalCore/docs/CONCEPTION.md` (décisions du 2026-12-02). Dép
 
 ## v0.1.0 — Brouilleurs radio / GPS / satellite (demandes du 2026-12-02)
 
-> Statut : 1re étape codée et **testée OK le 2026-12-02** en solo dans le Workbench (pose GM, debug, intensité dégressive, Allumer / Éteindre, destruction). Multijoueur à tester. Attributs GM testés OK. Brouilleur attaché testé OK. Mât testé OK. Images GM testées OK. Reste : E (voix radio, à tester à deux joueurs).
+> Statut : 1re étape codée et **testée OK le 2026-12-02** en solo dans le Workbench (pose GM, debug, intensité dégressive, Allumer / Éteindre, destruction). Multijoueur à tester. Attributs GM testés OK. Brouilleur attaché testé OK. Mât testé OK. Images GM testées OK. Version 0.1.0 (tag) pour tester sur le serveur : effets radio à valider à deux joueurs.
 
 ### A. Composant brouilleur
 - [x] `JAM_JammerComponent` à ajouter sur n'importe quel prefab : rayon plein (déf. 200 m), rayon total (déf. 800 m),
@@ -33,16 +33,17 @@ Conception : `../SignalCore/docs/CONCEPTION.md` (décisions du 2026-12-02). Dép
 ### E. Effets sur la radio (voix)
 - [x] Serveur : **portée d'émission réduite** des radios dans la zone (`SetRange`), portée d'origine rendue en sortie de zone
       ou à l'arrêt du brouilleur ; radios du GM exclues.
-- [x] Client : **parasites** à la réception radio (son `SOUND_RADIO_SIGNAL_LOST` provisoire, fréquence selon l'intensité). À remplacer par un vrai bruit radio.
+- [x] Client : **parasites** en continu à l'émission (touche radio enfoncée) et à la réception radio, 3 niveaux de volume (faible < 40 %, moyen < 70 %, fort). Grésillements générés (`_dev/tools/genstatic.js`) joués par le projet son `Sounds/JAM/JAM_Radio.acp`. Émission testée OK seul le 2026-12-02 ; réception à tester à deux.
 - [x] Client : récepteurs **coupés** au-delà de 90 % d'intensité, état rendu ensuite.
 - [x] Debug : portée, fréquence et coupure des radios du joueur dans la fenêtre DbgUI.
 > E codé le 2026-12-02 ; plantage au 1er test (`GetTransceiversInRange`) → remplacé par un registre des radios d'inventaire (les radios fixes / de véhicule ne sont pas encore concernées). Testé seul le 2026-12-02 : plus de plantage, portée réduite selon l'intensité puis rendue, coupure à 90 % et plus. **Reste à tester** à deux joueurs (voix, parasites).
 
 ### Outil de test
-- [x] Fenêtre de debug (DbgUI) : intensité de chaque type à la position du joueur, nombre de sources (attribut « Debug » du composant, coché sur la boîte de brouillage pour les tests).
+- [x] Attribut GM « Fenêtre de debug » (par brouilleur, répliqué), décoché par défaut dans les prefabs. Testé OK le 2026-12-02.
+- [x] Fenêtre de debug (DbgUI) : intensité de chaque type à la position du joueur, nombre de sources (attribut « Debug » du composant, décoché par défaut).
 
 ### F. Vérifications préalables (avant de coder E et D)
-- [ ] `SetRange` agit sur la voix VoN ? `SetMuteState` côté client ? Son de parasites vanilla ?
+- [ ] `SetRange` agit sur la voix VoN ? `SetMuteState` côté client ? Son de parasites : fait (grésillements maison).
 - [ ] Brouilleur attaché à un véhicule qui roule : position suivie chez un client (multijoueur).
 
 ## Plus tard (non prioritaire)

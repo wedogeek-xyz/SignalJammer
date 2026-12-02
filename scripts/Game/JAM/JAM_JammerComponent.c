@@ -80,6 +80,10 @@ class JAM_JammerComponent : ScriptComponent
 	[RplProp(onRplName: "OnRplStateChanged")]
 	protected vector m_vRplTargetPos;
 
+	// Fenetre de debug (DbgUI) : reglable par le GM, repliquee
+	[RplProp(onRplName: "OnRplDebugChanged")]
+	protected bool m_bRplDebug;
+
 	protected IEntity m_Target;			// serveur : objet suivi
 	protected static ref array<JAM_JammerComponent> s_aAttached = {};	// serveur : brouilleurs attaches
 
@@ -100,6 +104,7 @@ class JAM_JammerComponent : ScriptComponent
 		// Valeurs de depart = attributs du prefab, sur toutes les machines.
 		// Chez un client, la replication les remplace ensuite (OnRplStateChanged).
 		m_bRplActive = m_bActiveAtStart;
+		m_bRplDebug = m_bDebugDisplay;
 		m_fRplFullRadius = m_fFullRadius;
 		m_fRplMaxRadius = m_fMaxRadius;
 		m_aRplTypes.Clear();
@@ -134,11 +139,7 @@ class JAM_JammerComponent : ScriptComponent
 		ApplyStateToSource();
 		SIG_JammingManager.Register(m_Source);
 
-		if (m_bDebugDisplay && !System.IsConsoleApp())
-		{
-			JAM_DebugDisplay.AddUser();
-			m_bDebugRegistered = true;
-		}
+		UpdateDebugDisplay();
 
 		// Effets sur la voix radio : portee reduite (serveur), parasites et coupure (joueur local)
 		if (Replication.IsServer())
@@ -217,6 +218,12 @@ class JAM_JammerComponent : ScriptComponent
 	}
 
 	//------------------------------------------------------------------------------------------------
+	bool IsDebugDisplayed()
+	{
+		return m_bRplDebug;
+	}
+
+	//------------------------------------------------------------------------------------------------
 	// MODIFICATION (serveur uniquement : action utilisateur, attributs GM)
 	//------------------------------------------------------------------------------------------------
 	void SetSwitchedOn(bool on)
@@ -226,6 +233,19 @@ class JAM_JammerComponent : ScriptComponent
 
 		m_bRplActive = on;
 		OnServerStateChanged();
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! Affiche / masque la fenetre de debug chez tous les joueurs.
+	void SetDebugDisplayed(bool displayed)
+	{
+		if (!Replication.IsServer() || m_bRplDebug == displayed)
+			return;
+
+		m_bRplDebug = displayed;
+		UpdateDebugDisplay();
+		Replication.BumpMe();
+		Print(string.Format("[JAM] Fenetre de debug : %1", displayed), LogLevel.NORMAL);
 	}
 
 	//------------------------------------------------------------------------------------------------
@@ -351,6 +371,32 @@ class JAM_JammerComponent : ScriptComponent
 	protected void OnRplStateChanged()
 	{
 		ApplyStateToSource();
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! Client : la fenetre de debug a ete activee / desactivee par le GM.
+	protected void OnRplDebugChanged()
+	{
+		UpdateDebugDisplay();
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! Inscrit / desinscrit ce brouilleur aupres de la fenetre de debug selon m_bRplDebug.
+	protected void UpdateDebugDisplay()
+	{
+		if (!m_Source || System.IsConsoleApp())
+			return;
+
+		if (m_bRplDebug && !m_bDebugRegistered)
+		{
+			JAM_DebugDisplay.AddUser();
+			m_bDebugRegistered = true;
+		}
+		else if (!m_bRplDebug && m_bDebugRegistered)
+		{
+			JAM_DebugDisplay.RemoveUser();
+			m_bDebugRegistered = false;
+		}
 	}
 
 	//------------------------------------------------------------------------------------------------

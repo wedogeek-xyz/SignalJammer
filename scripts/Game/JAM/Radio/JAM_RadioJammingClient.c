@@ -1,25 +1,31 @@
 //------------------------------------------------------------------------------------------------
 //! CLIENT (joueur local) : effets du brouillage RADIO sur la reception.
-//!  - Parasites : a chaque reception radio (voix), un son de perturbation, d'autant plus frequent
-//!    que le brouillage est fort a la position du joueur.
+//!  - Parasites : gresillements en continu quand le joueur parle a la radio (emission) ou recoit une
+//!    voix par radio, s'il est dans une zone brouillee. Trois niveaux de volume selon l'intensite.
+//!    Sons : projet Sounds/JAM/JAM_Radio.acp (gresillements generes par _dev/tools/genstatic.js).
 //!  - Coupure : au-dela de MUTE_THRESHOLD, les recepteurs des radios du joueur sont coupes
 //!    (SetMuteState), puis rendus quand il sort de la zone. Seules les radios coupees par ce
 //!    script sont rendues (un recepteur coupe par le joueur lui-meme reste coupe).
 //! Actif tant qu'au moins un brouilleur existe chez ce joueur (AddUser / RemoveUser).
 class JAM_RadioJammingClient
 {
-	static const int TICK_MS = 500;
+	static const int TICK_MS = 250;
 	static const float MUTE_THRESHOLD = 0.9;
 	static const float CRACKLE_MIN_JAMMING = 0.1;
-	static const float CRACKLE_PERIOD_MS = 700;
-	//! Son joue pour les parasites (son d'interface vanilla, provisoire : a remplacer par un vrai bruit radio)
-	static const string CRACKLE_SOUND_EVENT = "SOUND_RADIO_SIGNAL_LOST";
+	static const float CRACKLE_MEDIUM_JAMMING = 0.4;
+	static const float CRACKLE_HIGH_JAMMING = 0.7;
+
+	//! Projet son des parasites
+	static const ResourceName CRACKLE_SOUND_PROJECT = "{366FCCD655F3C035}Sounds/JAM/JAM_Radio.acp";
+	static const string CRACKLE_EVENT_LOW = "SOUND_JAM_STATIC_LOW";
+	static const string CRACKLE_EVENT_MEDIUM = "SOUND_JAM_STATIC_MEDIUM";
+	static const string CRACKLE_EVENT_HIGH = "SOUND_JAM_STATIC_HIGH";
 
 	protected static ref JAM_RadioJammingClient s_Instance;
 	protected static int s_iUsers;
 
 	protected float m_fJamming;
-	protected float m_fLastCrackleTime = -100000;
+	protected AudioHandle m_hCrackle = AudioHandle.Invalid;
 	protected ref array<BaseTransceiver> m_aMutedByJamming = {};
 
 	//------------------------------------------------------------------------------------------------
@@ -53,7 +59,22 @@ class JAM_RadioJammingClient
 	static void OnRadioVoiceReceived(BaseTransceiver receiver)
 	{
 		if (s_Instance && receiver)
-			s_Instance.Crackle();
+			s_Instance.Crackle(false, "reception");
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! Appele par SCR_VONController (modded) quand le joueur local commence a parler a la radio.
+	static void OnRadioTransmitStarted()
+	{
+		if (!s_Instance)
+			return;
+
+		// intensite a jour tout de suite (le tick peut avoir jusqu'a 250 ms de retard)
+		IEntity player = SCR_PlayerController.GetLocalControlledEntity();
+		if (player)
+			s_Instance.m_fJamming = SIG_JammingManager.GetJamming(player.GetOrigin(), SIG_SignalTypes.RADIO);
+
+		s_Instance.Crackle(true, "debut d'emission");
 	}
 
 	//------------------------------------------------------------------------------------------------
@@ -72,27 +93,57 @@ class JAM_RadioJammingClient
 			MutePlayerRadios(player);
 		else
 			UnmuteAll();
+
+		// Emission : gresillements tant que le joueur parle a la radio
+		if (IsLocalPlayerTransmittingByRadio())
+			Crackle(false, "emission");
 	}
 
 	//------------------------------------------------------------------------------------------------
-	protected void Crackle()
+	protected bool IsLocalPlayerTransmittingByRadio()
+	{
+		PlayerController pc = GetGame().GetPlayerController();
+		if (!pc)
+			return false;
+
+		SCR_VONController von = SCR_VONController.Cast(pc.FindComponent(SCR_VONController));
+		return von && von.JAM_IsTransmittingByRadio();
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! \param restart coupe le gresillement en cours pour en lancer un nouveau (debut d'emission)
+	//! \param reason texte du journal
+	protected void Crackle(bool restart, string reason)
 	{
 		if (m_fJamming < CRACKLE_MIN_JAMMING)
 			return;
 
-		BaseWorld world = GetGame().GetWorld();
-		if (!world)
+		// un gresillement a la fois : le suivant part quand le precedent est fini (son continu)
+		if (m_hCrackle != AudioHandle.Invalid && AudioSystem.IsSoundPlayed(m_hCrackle))
+		{
+			if (!restart)
+				return;
+
+			AudioSystem.TerminateSound(m_hCrackle);
+		}
+
+		IEntity player = SCR_PlayerController.GetLocalControlledEntity();
+		if (!player)
 			return;
 
-		float now = world.GetWorldTime();
-		if (now - m_fLastCrackleTime < CRACKLE_PERIOD_MS)
-			return;
+		string eventName = CRACKLE_EVENT_LOW;
+		if (m_fJamming >= CRACKLE_HIGH_JAMMING)
+			eventName = CRACKLE_EVENT_HIGH;
+		else if (m_fJamming >= CRACKLE_MEDIUM_JAMMING)
+			eventName = CRACKLE_EVENT_MEDIUM;
 
-		m_fLastCrackleTime = now;
-		if (Math.RandomFloat01() > m_fJamming)
-			return;
+		vector mat[4];
+		player.GetTransform(mat);
+		m_hCrackle = AudioSystem.PlayEvent(CRACKLE_SOUND_PROJECT, eventName, mat);
 
-		SCR_UISoundEntity.SoundEvent(CRACKLE_SOUND_EVENT);
+		// journal : seulement au debut d'emission et a la reception (pas a chaque relance du son continu)
+		if (reason != "emission")
+			Print(string.Format("[JAM] Parasites (%1) : %2, brouillage %3 pourcent", reason, eventName, Math.Round(m_fJamming * 100)), LogLevel.NORMAL);
 	}
 
 	//------------------------------------------------------------------------------------------------
@@ -162,5 +213,27 @@ modded class SCR_VoNComponent
 
 		if (receiver)
 			JAM_RadioJammingClient.OnRadioVoiceReceived(receiver);
+	}
+}
+
+//------------------------------------------------------------------------------------------------
+//! Emission : le joueur local parle-t-il a la radio (canal ou longue portee) ?
+modded class SCR_VONController
+{
+	//------------------------------------------------------------------------------------------------
+	bool JAM_IsTransmittingByRadio()
+	{
+		return m_bIsActive && (m_eVONType == EVONTransmitType.CHANNEL || m_eVONType == EVONTransmitType.LONG_RANGE);
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! Debut d'emission : gresillement immediat (un appui bref ne doit pas passer entre deux ticks)
+	override protected bool ActivateVON(notnull SCR_VONEntry entry, EVONTransmitType transmitType = EVONTransmitType.NONE)
+	{
+		bool activated = super.ActivateVON(entry, transmitType);
+		if (activated && JAM_IsTransmittingByRadio())
+			JAM_RadioJammingClient.OnRadioTransmitStarted();
+
+		return activated;
 	}
 }
