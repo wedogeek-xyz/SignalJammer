@@ -1,0 +1,8 @@
+GameProject {
+ ID "SignalJammer"
+ GUID "6B04B155C8759562"
+ TITLE "SignalJammer"
+ Dependencies {
+  "6B04B12CC0835C1B" "58D0FB3206B6F859"
+ }
+}

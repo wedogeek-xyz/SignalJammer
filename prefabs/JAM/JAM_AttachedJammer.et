@@ -1,0 +1,11 @@
+GenericEntity {
+ ID "6B05A00000000401"
+ components {
+  JAM_JammerComponent "{6B05A00000000410}" {
+   m_bDebugDisplay 1
+  }
+  RplComponent "{6B05A00000000420}" {
+   Streamable Disabled
+  }
+ }
+}

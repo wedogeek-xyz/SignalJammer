@@ -1,0 +1,44 @@
+GenericEntity : "{34736979381CA219}Prefabs/Props/Military/Radios/RadioStation_ANGRC160_01.et" {
+ ID "6B05A00000000001"
+ components {
+  JAM_JammerComponent "{6B05A00000000010}" {
+   m_bDebugDisplay 1
+  }
+  SCR_EditableEntityComponent "{6B05A00000000020}" {
+   m_UIInfo SCR_EditableEntityUIInfo "{6B05A00000000021}" {
+    Name "Boîte de brouillage"
+    Description "Brouille la radio, le GPS et le satellite : 100 % jusqu'à 200 m, puis de moins en moins jusqu'à 800 m."
+    m_aAuthoredLabels {
+     ENTITYTYPE_SYSTEM
+    }
+   }
+   m_Flags PLACEABLE
+  }
+  ActionsManagerComponent "{6B05A00000000030}" {
+   ActionContexts {
+    UserActionContext "{6B05A00000000031}" {
+     ContextName "JAM_JAMMER"
+     Position PointInfo "{6B05A00000000032}" {
+      Offset 0 0.3 0
+     }
+     Radius 1.5
+    }
+   }
+   additionalActions {
+    JAM_ToggleJammerAction "{6B05A00000000033}" {
+     ParentContextList {
+      "JAM_JAMMER"
+     }
+     m_sTurnOffName "Éteindre le brouilleur"
+    }
+   }
+  }
+  SCR_DestructionMultiPhaseComponent "{5624A88D86EFE8BA}" {
+   Enabled 1
+  }
+  RplComponent "{5624A88DC2D9928D}" {
+   Enabled 1
+   Streamable Disabled
+  }
+ }
+}

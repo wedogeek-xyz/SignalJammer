@@ -1,0 +1,33 @@
+GenericEntity : "{5382B491589ED636}prefabs/JAM/JAM_JammerBox.et" {
+ ID "6B05A00000000501"
+ components {
+  JAM_JammerComponent "{6B05A00000000010}" {
+   m_fFullRadius 500
+   m_fMaxRadius 2000
+  }
+  SCR_EditableEntityComponent "{6B05A00000000020}" {
+   m_UIInfo SCR_EditableEntityUIInfo "{6B05A00000000021}" {
+    Name "Mât de brouillage"
+    Description "Brouilleur de grande portée : 100 % jusqu'à 500 m, puis de moins en moins jusqu'à 2000 m."
+   }
+  }
+  Hierarchy "{6B05A00000000510}" {
+   Enabled 1
+  }
+ }
+ {
+  GenericEntity {
+   ID "6B05A00000000520"
+   components {
+    MeshObject "{6B05A00000000521}" {
+     Object "{1415A07550CD8ECD}Assets/Props/Military/Antennas/Antenna_RC292_01/Antenna_RC292_01.xob"
+    }
+    RigidBody "{6B05A00000000522}" {
+     ModelGeometry 1
+     Static 1
+    }
+   }
+   coords 1.5 0 0
+  }
+ }
+}
