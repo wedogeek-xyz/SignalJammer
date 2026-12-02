@@ -5,7 +5,7 @@ Conception : `../SignalCore/docs/CONCEPTION.md` (décisions du 2026-12-02). Dép
 
 ## v0.1.0 — Brouilleurs radio / GPS / satellite (demandes du 2026-12-02)
 
-> Statut : 1re étape codée et **testée OK le 2026-12-02** en solo dans le Workbench (pose GM, debug, intensité dégressive, Allumer / Éteindre, destruction). Multijoueur à tester. Attributs GM testés OK. Brouilleur attaché testé OK. Mât testé OK. Reste : E (voix radio, à tester à deux joueurs), images GM.
+> Statut : 1re étape codée et **testée OK le 2026-12-02** en solo dans le Workbench (pose GM, debug, intensité dégressive, Allumer / Éteindre, destruction). Multijoueur à tester. Attributs GM testés OK. Brouilleur attaché testé OK. Mât testé OK. Images GM testées OK. Reste : E (voix radio, à tester à deux joueurs).
 
 ### A. Composant brouilleur
 - [x] `JAM_JammerComponent` à ajouter sur n'importe quel prefab : rayon plein (déf. 200 m), rayon total (déf. 800 m),
@@ -21,7 +21,7 @@ Conception : `../SignalCore/docs/CONCEPTION.md` (décisions du 2026-12-02). Dép
 ### C. Objets prêts en Game Master
 - [x] **Boîte de brouillage** `prefabs/JAM/JAM_JammerBox.et` (modèle radio AN/GRC-160, destructible), posable en GM.
 - [x] **Mât de brouillage** `prefabs/JAM/JAM_JammerMast.et` : hérite de la boîte (action, destruction) + antenne RC-292 visuelle à côté ; 500 / 2000 m. **Testé OK le 2026-12-02.**
-- [ ] Images GM des deux objets.
+- [x] Images GM des deux objets (`UI/Textures/JAM/*_Preview.edds`, générées par `_dev/tools/thumbs.ps1`). Testé OK le 2026-12-02.
 - [x] Attributs GM (onglet « Brouilleur ») : allumé, rayon complet (0–5000 m), rayon total (50–10000 m), cases Radio / GPS / Satellite. **Testé OK le 2026-12-02.**
       Les types déclarés par d'autres mods n'ont pas de case automatique : en ajouter une par type dans `JAM_AttributeList.conf` (`m_sSignalType`).
 

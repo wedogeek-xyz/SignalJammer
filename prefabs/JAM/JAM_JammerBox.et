@@ -8,6 +8,7 @@ GenericEntity : "{34736979381CA219}Prefabs/Props/Military/Radios/RadioStation_AN
    m_UIInfo SCR_EditableEntityUIInfo "{6B05A00000000021}" {
     Name "Boîte de brouillage"
     Description "Brouille la radio, le GPS et le satellite : 100 % jusqu'à 200 m, puis de moins en moins jusqu'à 800 m."
+    m_Image "{F938C84DFABE1AC6}UI/Textures/JAM/JAM_JammerBox_Preview.edds"
     m_aAuthoredLabels {
      ENTITYTYPE_SYSTEM
     }

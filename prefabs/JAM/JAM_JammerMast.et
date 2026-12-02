@@ -9,6 +9,7 @@ GenericEntity : "{5382B491589ED636}prefabs/JAM/JAM_JammerBox.et" {
    m_UIInfo SCR_EditableEntityUIInfo "{6B05A00000000021}" {
     Name "Mât de brouillage"
     Description "Brouilleur de grande portée : 100 % jusqu'à 500 m, puis de moins en moins jusqu'à 2000 m."
+    m_Image "{3BD56074428A0AB0}UI/Textures/JAM/JAM_JammerMast_Preview.edds"
    }
   }
   Hierarchy "{6B05A00000000510}" {
