@@ -75,6 +75,50 @@ class JAM_DebugDisplay
 			DbgUI.Text(string.Format("%1 : %2 pourcent", SIG_SignalTypes.GetDisplayName(type), Math.Round(j * 100)));
 		}
 
+		DrawPlayerRadios(player);
 		DbgUI.End();
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! Radios du joueur : portee d'emission (reduite par le serveur, repliquee ?) et coupure.
+	protected void DrawPlayerRadios(IEntity player)
+	{
+		SCR_GadgetManagerComponent gadgets = SCR_GadgetManagerComponent.GetGadgetManager(player);
+		if (!gadgets)
+			return;
+
+		DrawRadios(gadgets.GetGadgetsByType(EGadgetType.RADIO), "Radio");
+		DrawRadios(gadgets.GetGadgetsByType(EGadgetType.RADIO_BACKPACK), "Sac radio");
+	}
+
+	//------------------------------------------------------------------------------------------------
+	protected void DrawRadios(array<SCR_GadgetComponent> list, string label)
+	{
+		if (!list)
+			return;
+
+		foreach (SCR_GadgetComponent gadget : list)
+		{
+			if (!gadget || !gadget.GetOwner())
+				continue;
+
+			BaseRadioComponent radio = BaseRadioComponent.Cast(gadget.GetOwner().FindComponent(BaseRadioComponent));
+			if (!radio)
+				continue;
+
+			int count = radio.TransceiversCount();
+			for (int i = 0; i < count; i++)
+			{
+				BaseTransceiver t = radio.GetTransceiver(i);
+				if (!t)
+					continue;
+
+				string muted = "";
+				if (t.IsMuted())
+					muted = " - COUPE";
+
+				DbgUI.Text(string.Format("%1 canal %2 : portee %3 m, %4 kHz%5", label, i + 1, Math.Round(t.GetRange()), t.GetFrequency(), muted));
+			}
+		}
 	}
 }

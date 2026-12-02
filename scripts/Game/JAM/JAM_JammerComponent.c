@@ -89,6 +89,8 @@ class JAM_JammerComponent : ScriptComponent
 	protected ref JAM_JammerSource m_Source;
 	protected DamageManagerComponent m_DamageManager;
 	protected bool m_bDebugRegistered;
+	protected bool m_bRadioServerUser;
+	protected bool m_bRadioClientUser;
 
 	//------------------------------------------------------------------------------------------------
 	override void OnPostInit(IEntity owner)
@@ -138,6 +140,18 @@ class JAM_JammerComponent : ScriptComponent
 			m_bDebugRegistered = true;
 		}
 
+		// Effets sur la voix radio : portee reduite (serveur), parasites et coupure (joueur local)
+		if (Replication.IsServer())
+		{
+			JAM_RadioJammingServer.AddUser();
+			m_bRadioServerUser = true;
+		}
+		if (!System.IsConsoleApp())
+		{
+			JAM_RadioJammingClient.AddUser();
+			m_bRadioClientUser = true;
+		}
+
 		Print(string.Format("[JAM] Brouilleur enregistre : %1 (%2 / %3 m, actif %4)", owner.GetPrefabData().GetPrefabName(), m_fRplFullRadius, m_fRplMaxRadius, m_bRplActive), LogLevel.NORMAL);
 	}
 
@@ -155,6 +169,17 @@ class JAM_JammerComponent : ScriptComponent
 		{
 			JAM_DebugDisplay.RemoveUser();
 			m_bDebugRegistered = false;
+		}
+
+		if (m_bRadioServerUser)
+		{
+			JAM_RadioJammingServer.RemoveUser();
+			m_bRadioServerUser = false;
+		}
+		if (m_bRadioClientUser)
+		{
+			JAM_RadioJammingClient.RemoveUser();
+			m_bRadioClientUser = false;
 		}
 	}
 

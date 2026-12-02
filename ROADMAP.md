@@ -31,10 +31,12 @@ Conception : `../SignalCore/docs/CONCEPTION.md` (décisions du 2026-12-02). Dép
 - [x] Réglages identiques aux objets prêts (rayons, types, allumé) : visibles après réouverture de la fenêtre d'attributs.
 
 ### E. Effets sur la radio (voix)
-- [ ] Serveur : **portée d'émission réduite** des radios dans la zone (`SetRange`), portée d'origine rendue en sortie de zone
+- [x] Serveur : **portée d'émission réduite** des radios dans la zone (`SetRange`), portée d'origine rendue en sortie de zone
       ou à l'arrêt du brouilleur ; radios du GM exclues.
-- [ ] Client : **parasites** à la réception radio, volume selon l'intensité.
-- [ ] Client : récepteurs **coupés** au-delà de 90 % d'intensité, état rendu ensuite.
+- [x] Client : **parasites** à la réception radio (son `SOUND_RADIO_SIGNAL_LOST` provisoire, fréquence selon l'intensité). À remplacer par un vrai bruit radio.
+- [x] Client : récepteurs **coupés** au-delà de 90 % d'intensité, état rendu ensuite.
+- [x] Debug : portée, fréquence et coupure des radios du joueur dans la fenêtre DbgUI.
+> E codé le 2026-12-02 ; plantage au 1er test (`GetTransceiversInRange`) → remplacé par un registre des radios d'inventaire (les radios fixes / de véhicule ne sont pas encore concernées). Testé seul le 2026-12-02 : plus de plantage, portée réduite selon l'intensité puis rendue, coupure à 90 % et plus. **Reste à tester** à deux joueurs (voix, parasites).
 
 ### Outil de test
 - [x] Fenêtre de debug (DbgUI) : intensité de chaque type à la position du joueur, nombre de sources (attribut « Debug » du composant, coché sur la boîte de brouillage pour les tests).

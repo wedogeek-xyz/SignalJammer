@@ -29,6 +29,9 @@ Spécifique à ce mod :
 | `scripts/Game/JAM/JAM_JammerComponent.c` | `JAM_JammerSource` (source SignalCore éteinte si l'objet est détruit) + `JAM_JammerComponent` : attributs, état répliqué (`RplProp`), setters serveur |
 | `scripts/Game/JAM/JAM_ToggleJammerAction.c` | Action Allumer / Éteindre (serveur seulement, pas de rediffusion) |
 | `scripts/Game/JAM/JAM_DebugDisplay.c` | Fenêtre DbgUI : intensité par type à la position du joueur |
+| `scripts/Game/JAM/Radio/JAM_RadioJammingServer.c` | Serveur : portée d'émission des radios d'inventaire × (1 − intensité), portée d'origine mémorisée et rendue |
+| `scripts/Game/JAM/Radio/JAM_RadioRegistry.c` | `modded SCR_RadioComponent` : registre des radios d'inventaire (portatives, sacs radio) |
+| `scripts/Game/JAM/Radio/JAM_RadioJammingClient.c` | Joueur : parasites à la réception (modded `SCR_VoNComponent.OnReceive`), coupure des récepteurs ≥ 90 % |
 | `prefabs/JAM/JAM_AttachedJammer.et` | (GUID `661CF81525ADC638`) Brouilleur invisible créé par l'attribut GM « Brouilleur attaché » (suit sa cible) |
 | `prefabs/JAM/JAM_JammerBox.et` | Boîte de brouillage (GUID `5382B491589ED636`, hérite de `RadioStation_ANGRC160_01.et`, destructible) |
 | `prefabs/JAM/JAM_JammerMast.et` | (GUID `D0BF85650B427268`) Mât de brouillage : hérite de la boîte, + antenne RC-292 enfant (visuel seul), rayons 500 / 2000 m |
@@ -39,5 +42,6 @@ Spécifique à ce mod :
 | `prefabs/Editor/Modes/EditorModeEdit.et` | Surcharge vanilla (GUID `59EF8ECAE1DCD417`) : branche le registre GM |
 
 ## Savoir-faire propre à ce mod
+- **`RadioManagerEntity.GetTransceiversInRange` fait planter le Workbench** (Access violation, 1.9.0.42 ; aucun script vanilla ne l'appelle). Registre maison des `SCR_RadioComponent` à la place.
 - Ne pas hériter des antennes vanilla (`Antenna_Base.et`) : elles portent une vraie radio (`ScriptedRadioComponent`) et un service d'antenne Conflict. Le mât réutilise seulement le modèle `.xob`.
 - Les props destructibles vanilla (`DestructibleMultiPhase_Props_Base.et`) ont `RplComponent` **et** `SCR_DestructionMultiPhaseComponent` en `Enabled 0` (via leurs `.ct`). Un prefab qui en hérite doit les réactiver (`Enabled 1`), sinon : « Editable entity … is missing RplComponent », actions ignorées (« non-replicated entity »), objet indestructible.
