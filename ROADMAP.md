@@ -72,7 +72,7 @@ Conception : `../SignalCore/docs/CONCEPTION.md` (décisions du 2026-12-02). Dép
 
 > Même code que 0.1.3, republié sur le Workshop après SignalCore 0.3.1 : le serveur dédié refusait SignalJammer
 > (« Addon has dependencies which are not supported on any platform ») et proposait la 0.1.1. **Version 0.1.4 (tag).**
-> À vérifier : le serveur démarre-t-il avec SignalJammer 0.1.4 ?
+> Serveur dédié : démarre avec SignalJammer 0.1.4 (testé OK le 2026-12-03, après un délai de traitement du Workshop).
 
 ## Plus tard (non prioritaire)
 - [ ] **Brouilleur portable** (sac, action allumer/éteindre).
