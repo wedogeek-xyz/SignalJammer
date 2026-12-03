@@ -10,7 +10,7 @@ class JAM_DebugDisplay
 	protected static int s_iUsers;
 
 	static const int REFRESH_MS = 250;
-	static const int MAX_LINES = 16;
+	static const int MAX_LINES = 20;
 	static const int LINE_HEIGHT = 22;
 	static const int FONT_SIZE = 18;
 	static const float POS_X = 20;
@@ -23,6 +23,13 @@ class JAM_DebugDisplay
 	protected ref array<string> m_aTypes = {};
 	protected ref array<SIG_JammingSource> m_aSources = {};
 	protected string m_sLastLog;
+
+	// Dessin 3D du satellite et des traits de calcul (refait a chaque rafraichissement)
+	protected ref array<ref Shape> m_aShapes = {};
+	protected ref array<float> m_aRayFractions = {};
+	protected ref array<int> m_aRayCrowns = {};
+	static const int COLOR_FOLIAGE = 0xFFFF9900;	// orange
+	static const float SAT_MARKER_RADIUS = 25;
 
 	//------------------------------------------------------------------------------------------------
 	static void AddUser()
@@ -94,6 +101,7 @@ class JAM_DebugDisplay
 
 		m_wRoot = null;
 		m_aLineWidgets.Clear();
+		m_aShapes.Clear();
 	}
 
 	//------------------------------------------------------------------------------------------------
@@ -103,6 +111,7 @@ class JAM_DebugDisplay
 			CreateWidgets();
 
 		m_aLines.Clear();
+		m_aShapes.Clear();
 		m_aLines.Insert("SignalJammer - debug");
 		BuildLines();
 
@@ -162,7 +171,72 @@ class JAM_DebugDisplay
 		}
 
 		AddGpsLines(pos);
+		AddSatelliteLine(player);
 		AddPlayerRadios(player);
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! Satellite : traits de l'eventail qui passent (toit, mur, relief) et qualite finale (brouillage compris).
+	protected void AddSatelliteLine(IEntity player)
+	{
+		int clear = SIG_Satellite.GetClearRays(player);
+		int visible = Math.Round(SIG_Satellite.GetVisibility(player) * 100);
+		int quality = Math.Round(SIG_JammingManager.GetSignalQuality(player, SIG_SignalTypes.SATELLITE) * 100);
+		DrawSatellite(player);
+
+		int foliage = 0;
+		for (int i = 0; i < m_aRayCrowns.Count(); i++)
+		{
+			if (m_aRayCrowns[i] > 0 && i < m_aRayFractions.Count() && m_aRayFractions[i] >= 1)
+				foliage++;
+		}
+		m_aLines.Insert(string.Format("Satellite : %1/%2 traits dont %3 sous feuillage (%4 pourcent visible), qualite %5 pourcent", clear, SIG_Satellite.RAY_COUNT, foliage, visible, quality));
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! Dessin 3D : boule jaune = satellite (au bout des traits), traits verts = passent,
+	//! traits orange = passent mais traversent un feuillage (poids reduit de 30 % par couronne),
+	//! traits rouges = coupes (rouge jusqu'a l'obstacle, boule rouge sur l'obstacle, gris ensuite).
+	//! Visibles a travers les murs pour voir tout l'eventail.
+	protected void DrawSatellite(IEntity player)
+	{
+		m_aShapes.Clear();
+
+		vector start = SIG_Satellite.GetRayFractions(player, m_aRayFractions, m_aRayCrowns);
+		ShapeFlags flags = ShapeFlags.NOZBUFFER;
+
+		vector satPos = start + SIG_Satellite.GetDirection() * SIG_Satellite.RAY_LENGTH;
+		m_aShapes.Insert(Shape.CreateSphere(Color.YELLOW, flags | ShapeFlags.NOOUTLINE, satPos, SAT_MARKER_RADIUS));
+
+		for (int i = 0; i < m_aRayFractions.Count(); i++)
+		{
+			vector end = start + SIG_Satellite.GetRayDirection(i) * SIG_Satellite.RAY_LENGTH;
+			float fraction = m_aRayFractions[i];
+			if (fraction >= 1)
+			{
+				int color = Color.GREEN;
+				if (i < m_aRayCrowns.Count() && m_aRayCrowns[i] > 0)
+					color = COLOR_FOLIAGE;
+				AddLine(start, end, color, flags);
+				continue;
+			}
+
+			vector hitPos = start + (end - start) * fraction;
+			AddLine(start, hitPos, Color.RED, flags);
+			AddLine(hitPos, end, Color.GRAY, flags);
+			// Boule visible de loin : taille selon la distance
+			float radius = Math.Max(0.15, vector.Distance(start, hitPos) * 0.01);
+			m_aShapes.Insert(Shape.CreateSphere(Color.RED, flags | ShapeFlags.NOOUTLINE, hitPos, radius));
+		}
+	}
+
+	//------------------------------------------------------------------------------------------------
+	protected void AddLine(vector from, vector to, int color, ShapeFlags flags)
+	{
+		vector pts[2];
+		pts[0] = from;
+		pts[1] = to;
+		m_aShapes.Insert(Shape.CreateLines(color, flags, pts, 2));
 	}
 
 	//------------------------------------------------------------------------------------------------

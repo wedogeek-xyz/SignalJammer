@@ -57,6 +57,17 @@ Conception : `../SignalCore/docs/CONCEPTION.md` (décisions du 2026-12-02). Dép
 - [x] Debug GPS : position réelle et **position GPS brouillée exacte** (calculée par SignalCore 0.2.0, la même que la tablette ArtySupport), au format de la tablette, avec l'écart. **Testé OK le 2026-12-03** (Workbench, fenêtre de debug visible). Nécessite SignalCore 0.2.0.
 - [x] GPS de la tablette « non brouillé » sur serveur : il l'était (décalage discret de ~127 m à 42 %), sans indicateur. Calcul déplacé dans SignalCore 0.2.0 (ArtySupport 0.7.1) : tablette et fenêtre de debug affichent la même position (testé OK le 2026-12-03).
 
+## v0.1.3 — Satellite selon l'environnement (2026-12-03)
+
+> **Version 0.1.3 (tag) le 2026-12-03**, testée dans le Workbench. Nécessite SignalCore 0.3.0.
+> Numéro 0.1.2 sauté : déjà utilisé sur le Workshop par une publication ratée.
+
+- [x] Fenêtre de debug : ligne « Satellite : x/9 traits (y % visible), qualité z % » (SignalCore 0.3.0). Testé OK le 2026-12-03.
+- [x] Dessin 3D (demande du 2026-12-03) : boule jaune = satellite, traits verts = passent, rouges = coupés (boule rouge
+      sur l'obstacle, gris ensuite), visibles à travers les murs. Testé OK le 2026-12-03 (Workbench) ;
+      à vérifier sur serveur (les formes de debug s'affichent-elles dans la version publique ?).
+- [x] Traits **orange** = passent sous un feuillage ; ligne « dont n sous feuillage ». Testé OK le 2026-12-03.
+
 ## Plus tard (non prioritaire)
 - [ ] **Brouilleur portable** (sac, action allumer/éteindre).
 - [ ] **Goniométrie** : trouver la direction d'un brouilleur.

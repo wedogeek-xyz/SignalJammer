@@ -1,5 +1,23 @@
 # Changelog — SignalJammer
 
+## 0.1.3 — 2026-12-03 « Satellite dans la fenêtre de debug »
+
+Dépend de / requires **SignalCore 0.3.0**. (0.1.2 : numéro déjà pris sur le Workshop / number already used on the Workshop.)
+
+### Ajouté (FR)
+- Fenêtre de debug : ligne **Satellite** (traits qui passent sur 9, dont sous feuillage, visibilité, qualité finale).
+- **Dessin 3D** du calcul : boule jaune = satellite, traits verts = passent, orange = passent sous un feuillage,
+  rouges = coupés (boule rouge sur l'obstacle). Visibles à travers les murs.
+
+### Added (EN)
+- Debug window: **Satellite** line (rays getting through out of 9, how many under foliage, visibility, final quality).
+- **3D drawing** of the calculation: yellow ball = satellite, green rays = clear, orange = clear under foliage,
+  red = blocked (red ball on the obstacle). Visible through walls.
+
+### Limites connues / Known limitations
+- Le dessin 3D utilise les formes de debug du moteur : à vérifier sur un serveur dédié.
+  The 3D drawing uses engine debug shapes: to be checked on a dedicated server.
+
 ## 0.1.1 — 2026-12-03 « Fenêtre de debug en jeu »
 
 Dépend de / requires **SignalCore 0.2.0**.
