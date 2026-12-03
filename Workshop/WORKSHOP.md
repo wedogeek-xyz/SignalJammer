@@ -1,4 +1,4 @@
-# Textes Workshop — SignalJammer 0.1.3
+# Textes Workshop — SignalJammer 0.1.4
 
 ## Summary (résumé court)
 
@@ -31,7 +31,7 @@ Radio / GPS / satellite jammers placeable as Game Master: radio voice range drop
 
 **GPS et satellite** : brouillés pour les mods qui utilisent **SignalCore** (ex. ArtySupport 0.7.2).
 
-**Dépendance : SignalCore 0.3.0.** Version 0.1.3 : testée sur serveur dédié (radio) et dans le Workbench. Retours bienvenus !
+**Dépendance : SignalCore 0.3.0.** Version 0.1.4 : testée sur serveur dédié (radio) et dans le Workbench. Retours bienvenus !
 
 ### EN
 
@@ -52,7 +52,7 @@ Radio / GPS / satellite jammers placeable as Game Master: radio voice range drop
 
 **GPS and satellite**: jammed for mods that use **SignalCore** (e.g. ArtySupport 0.7.2).
 
-**Requires SignalCore 0.3.0.** Version 0.1.3: tested on a dedicated server (radio) and in Workbench. Feedback welcome!
+**Requires SignalCore 0.3.0.** Version 0.1.4: tested on a dedicated server (radio) and in Workbench. Feedback welcome!
 
 ---
 

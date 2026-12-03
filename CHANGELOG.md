@@ -1,5 +1,13 @@
 # Changelog — SignalJammer
 
+## 0.1.4 — 2026-12-03 « Republication »
+
+Dépend de / requires **SignalCore 0.3.0** ou plus / or later.
+
+Aucun changement de code / no code change : même contenu que 0.1.3, republié sur le Workshop pour tester le
+serveur dédié (« Addon has dependencies which are not supported on any platform »). Same content as 0.1.3,
+republished to test the dedicated server.
+
 ## 0.1.3 — 2026-12-03 « Satellite dans la fenêtre de debug »
 
 Dépend de / requires **SignalCore 0.3.0**. (0.1.2 : numéro déjà pris sur le Workshop / number already used on the Workshop.)

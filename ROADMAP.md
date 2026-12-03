@@ -68,6 +68,12 @@ Conception : `../SignalCore/docs/CONCEPTION.md` (décisions du 2026-12-02). Dép
       à vérifier sur serveur (les formes de debug s'affichent-elles dans la version publique ?).
 - [x] Traits **orange** = passent sous un feuillage ; ligne « dont n sous feuillage ». Testé OK le 2026-12-03.
 
+## v0.1.4 — Republication (2026-12-03)
+
+> Même code que 0.1.3, republié sur le Workshop après SignalCore 0.3.1 : le serveur dédié refusait SignalJammer
+> (« Addon has dependencies which are not supported on any platform ») et proposait la 0.1.1. **Version 0.1.4 (tag).**
+> À vérifier : le serveur démarre-t-il avec SignalJammer 0.1.4 ?
+
 ## Plus tard (non prioritaire)
 - [ ] **Brouilleur portable** (sac, action allumer/éteindre).
 - [ ] **Goniométrie** : trouver la direction d'un brouilleur.
