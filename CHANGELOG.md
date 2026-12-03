@@ -1,5 +1,27 @@
 # Changelog — SignalJammer
 
+## 0.1.1 — 2026-12-03 « Fenêtre de debug en jeu »
+
+Dépend de / requires **SignalCore 0.2.0**.
+
+### Corrigé (FR)
+- **Fenêtre de debug invisible sur serveur** (DbgUI ne s'affiche que dans le Workbench) : refaite avec des widgets
+  créés par script, visible en jeu. Toujours activée par l'attribut GM « Fenêtre de debug ».
+
+### Ajouté (FR)
+- Fenêtre de debug : **position réelle** et **position GPS brouillée** (calculée par SignalCore, la même que dans
+  les autres mods, ex. tablette ArtySupport) avec l'écart en mètres.
+- Journal du client : ligne `[JAM] Debug (client) : RADIO x GPS y SATELLITE z` à chaque changement d'intensité.
+
+### Fixed (EN)
+- **Debug window invisible on servers** (DbgUI only shows in Workbench): rebuilt with script-created widgets,
+  visible in game. Still toggled by the "Debug window" GM attribute.
+
+### Added (EN)
+- Debug window: **real position** and **jammed GPS position** (computed by SignalCore, the same as in other mods,
+  e.g. the ArtySupport tablet) with the offset in metres.
+- Client log: `[JAM] Debug (client) : RADIO x GPS y SATELLITE z` line whenever an intensity changes.
+
 ## 0.1.0 — 2026-12-02 (première version / first release)
 
 Dépend de / requires **SignalCore 0.1.0**.

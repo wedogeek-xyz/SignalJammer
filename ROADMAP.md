@@ -40,14 +40,27 @@ Conception : `../SignalCore/docs/CONCEPTION.md` (décisions du 2026-12-02). Dép
 
 ### Outil de test
 - [x] Attribut GM « Fenêtre de debug » (par brouilleur, répliqué), décoché par défaut dans les prefabs. Testé OK le 2026-12-02.
-- [x] Fenêtre de debug (DbgUI) : intensité de chaque type à la position du joueur, nombre de sources (attribut « Debug » du composant, décoché par défaut).
+- [x] Fenêtre de debug (DbgUI, remplacée en 0.1.1) : intensité de chaque type à la position du joueur, nombre de sources (attribut « Debug » du composant, décoché par défaut).
 
 ### F. Vérifications préalables (avant de coder E et D)
 - [ ] `SetRange` agit sur la voix VoN ? `SetMuteState` côté client ? Son de parasites : fait (grésillements maison).
 - [ ] Brouilleur attaché à un véhicule qui roule : position suivie chez un client (multijoueur).
+
+## v0.1.1 — Retours du test sur serveur dédié (2026-12-02)
+
+> Test serveur dédié du 2026-12-02 : portée réduite, parasites et coupure radio OK ; satellite ArtySupport refusé OK.
+> Fenêtre de debug invisible ; GPS de la tablette ArtySupport (page Outils) non brouillé.
+> **Version 0.1.1 (tag) le 2026-12-03**, testée dans le Workbench ; à revalider sur le serveur dédié.
+
+- [x] Fenêtre de debug refaite en **widgets créés par script** : DbgUI ne s'affiche pas dans la version publique du jeu. Testé OK dans le Workbench le 2026-12-03 ; à revoir sur le serveur.
+- [x] Journal client `[JAM] Debug (client) : RADIO x GPS y SATELLITE z` à chaque changement d'intensité (diagnostic GPS). Testé OK le 2026-12-03.
+- [x] Debug GPS : position réelle et **position GPS brouillée exacte** (calculée par SignalCore 0.2.0, la même que la tablette ArtySupport), au format de la tablette, avec l'écart. **Testé OK le 2026-12-03** (Workbench, fenêtre de debug visible). Nécessite SignalCore 0.2.0.
+- [x] GPS de la tablette « non brouillé » sur serveur : il l'était (décalage discret de ~127 m à 42 %), sans indicateur. Calcul déplacé dans SignalCore 0.2.0 (ArtySupport 0.7.1) : tablette et fenêtre de debug affichent la même position (testé OK le 2026-12-03).
 
 ## Plus tard (non prioritaire)
 - [ ] **Brouilleur portable** (sac, action allumer/éteindre).
 - [ ] **Goniométrie** : trouver la direction d'un brouilleur.
 - [ ] Indicateur de brouillage optionnel (réglage serveur).
 - [ ] Option « épargner le camp X » (scénarios arcade).
+- [ ] Déplacer les **effets radio** (portée, grésillements, coupure, sons) vers **SignalCore** si un autre mod de brouilleurs
+      apparaît : aujourd'hui seules les sources de SignalJammer brouillent la radio du jeu. Décision du 2026-12-03 : garder dans SignalJammer.

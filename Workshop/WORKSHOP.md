@@ -1,4 +1,4 @@
-# Textes Workshop — SignalJammer 0.1.0
+# Textes Workshop — SignalJammer 0.1.1
 
 ## Summary (résumé court)
 
@@ -29,9 +29,9 @@ Radio / GPS / satellite jammers placeable as Game Master: radio voice range drop
 
 **Contre-jeu** : action **Allumer / Éteindre le brouilleur** sur l'objet, ou détruisez-le.
 
-**GPS et satellite** : brouillés pour les mods qui utilisent **SignalCore** (prochainement : ArtySupport).
+**GPS et satellite** : brouillés pour les mods qui utilisent **SignalCore** (ex. ArtySupport 0.7.1).
 
-**Dépendance : SignalCore.** Version 0.1.0 : testée en solo dans le Workbench, multijoueur en cours de test. Retours bienvenus !
+**Dépendance : SignalCore 0.2.0.** Version 0.1.1 : testée sur serveur dédié (radio) et dans le Workbench. Retours bienvenus !
 
 ### EN
 
@@ -50,9 +50,9 @@ Radio / GPS / satellite jammers placeable as Game Master: radio voice range drop
 
 **Counterplay**: **Turn the jammer on / off** action on the object, or destroy it.
 
-**GPS and satellite**: jammed for mods that use **SignalCore** (coming soon: ArtySupport).
+**GPS and satellite**: jammed for mods that use **SignalCore** (e.g. ArtySupport 0.7.1).
 
-**Requires SignalCore.** Version 0.1.0: tested solo in Workbench, multiplayer testing in progress. Feedback welcome!
+**Requires SignalCore 0.2.0.** Version 0.1.1: tested on a dedicated server (radio) and in Workbench. Feedback welcome!
 
 ---
 

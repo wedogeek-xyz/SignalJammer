@@ -28,7 +28,7 @@ Spécifique à ce mod :
 |---|---|
 | `scripts/Game/JAM/JAM_JammerComponent.c` | `JAM_JammerSource` (source SignalCore éteinte si l'objet est détruit) + `JAM_JammerComponent` : attributs, état répliqué (`RplProp`), setters serveur |
 | `scripts/Game/JAM/JAM_ToggleJammerAction.c` | Action Allumer / Éteindre (serveur seulement, pas de rediffusion) |
-| `scripts/Game/JAM/JAM_DebugDisplay.c` | Fenêtre DbgUI : intensité par type à la position du joueur |
+| `scripts/Game/JAM/JAM_DebugDisplay.c` | Fenêtre de debug (widgets créés par script, pas DbgUI) : intensité par type, radios ; journal client `[JAM] Debug (client)` |
 | `scripts/Game/JAM/Radio/JAM_RadioJammingServer.c` | Serveur : portée d'émission des radios d'inventaire × (1 − intensité), portée d'origine mémorisée et rendue |
 | `scripts/Game/JAM/Radio/JAM_RadioRegistry.c` | `modded SCR_RadioComponent` : registre des radios d'inventaire (portatives, sacs radio) |
 | `scripts/Game/JAM/Radio/JAM_RadioJammingClient.c` | Joueur : parasites à l'émission (modded `SCR_VONController.ActivateVON` + tick) et à la réception (modded `SCR_VoNComponent.OnReceive`), coupure des récepteurs ≥ 90 % |
